@@ -1,0 +1,40 @@
+# ─────────────────────────────────────────────
+#  CCTV Face Reconstruction — Configuration
+# ─────────────────────────────────────────────
+
+paths:
+  input_video:          "input/video.mp4"
+  frames_dir:           "output/frames"
+  enhanced_dir:         "output/enhanced"
+  report_dir:           "output/report"
+  models_dir:           "models"
+
+extraction:
+  frame_interval:       2
+  min_face_size:        40
+  face_padding:         0.4
+  conf_threshold:       0.35
+  cluster_threshold:    12
+
+enhancement:
+  use_gpu:              true
+  use_clahe:            true
+  sharpen_strength:     0.5
+
+quality:
+  # Output quality thresholds
+  output_sharpness_min: 40.0   # enhanced face must be this sharp
+  brightness_min:       25.0   # not too dark
+  brightness_max:       230.0  # not overexposed
+  noise_max:            20.0   # clean output
+
+  # Improvement thresholds
+  sharpness_gain_min:   1.0    # enhanced must be at least as sharp as original
+  brightness_gain_min:  0.8    # brightness can drop slightly (CLAHE may darken)
+
+  # Face detection in output
+  face_conf_min:        0.0    # 0.0 = disabled (YuNet already validated)
+
+dashboard:
+  open_browser:         true
+  max_display:          100
